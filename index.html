@@ -74,6 +74,9 @@
   .topbar .container{display:flex;justify-content:space-between;align-items:center;height:38px}
   .topbar a{margin-left:18px;color:#c9d4e2}
   .topbar a:hover{color:#fff}
+  .topbar .loc{display:flex;align-items:center;gap:6px}
+  .topbar .loc svg{width:14px;height:14px;stroke:var(--teal);flex-shrink:0}
+  a:focus-visible,button:focus-visible,.burger:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
   /* ===== Header / Nav ===== */
   header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);
@@ -93,7 +96,7 @@
   .menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--teal);transition:.2s}
   .menu a:hover::after{width:100%}
   .nav-cta{display:flex;align-items:center;gap:14px}
-  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:none;border:0;padding:10px;margin-right:-10px}
   .burger span{width:26px;height:2px;background:var(--navy)}
 
   /* ===== Hero ===== */
@@ -260,6 +263,9 @@
     form.quote .two{grid-template-columns:1fr}
   }
   @media(max-width:560px){
+    .topbar .loc,.topbar a{display:none}
+    .topbar .container{justify-content:flex-end}
+    .lang-switch{margin-left:0}
     .logo{gap:8px}
     .logo-img{height:48px}
     .logo-sub{font-size:12px;letter-spacing:.3px}
@@ -282,7 +288,7 @@
 <!-- Top bar -->
 <div class="topbar">
   <div class="container">
-    <div data-i18n="top.location">📍 Ningbo, China · China & Southeast Asia to USA</div>
+    <div class="loc"><svg fill="none" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="top.location">Ningbo, China · China & Southeast Asia to USA</span></div>
     <div>
       <a href="#contact" data-i18n="top.quote">Get a Quote</a>
       <a href="#contact" data-i18n="top.contact">Contact</a>
@@ -315,7 +321,7 @@
       <div class="nav-cta">
         <a href="#contact" class="btn btn-outline" data-i18n="nav.quote">Get a Quote</a>
       </div>
-      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-controls="mobilePanel" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </div>
 </header>
@@ -556,7 +562,7 @@
         <div class="row">
           <svg fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="8.5" cy="10" r="6.5"/><path d="M14 14a5 5 0 108 4l1.5 1-1-2.5A5 5 0 0014 14z"/></svg>
           <div><strong data-i18n="contact.wechat">WeChat</strong><span data-i18n="contact.wechatv">Scan to add us on WeChat</span>
-            <div class="qr-box"><img src="wechat-qr.png?v=clean" alt="WeChat QR — Ningbo Enoch Global Forwarding" /></div>
+            <div class="qr-box"><img src="wechat-qr.png?v=small" alt="WeChat QR — Ningbo Enoch Global Forwarding" width="108" height="108" loading="lazy" /></div>
           </div>
         </div>
       </div>
@@ -568,27 +574,47 @@
 
         <div class="two">
           <div class="fld">
-            <label data-i18n="form.name">Name</label>
-            <input type="text" name="name" required />
+            <label for="f-name" data-i18n="form.name">Name *</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required />
           </div>
           <div class="fld">
-            <label data-i18n="form.company">Company</label>
-            <input type="text" name="company" />
+            <label for="f-company" data-i18n="form.company">Company</label>
+            <input type="text" id="f-company" name="company" autocomplete="organization" />
           </div>
         </div>
         <div class="two">
           <div class="fld">
-            <label data-i18n="form.email">Email</label>
-            <input type="email" name="email" required />
+            <label for="f-email" data-i18n="form.email">Email *</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required />
           </div>
           <div class="fld">
-            <label data-i18n="form.phone">Phone</label>
-            <input type="text" name="phone" />
+            <label for="f-phone" data-i18n="form.phone">Phone / WhatsApp</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="two">
+          <div class="fld">
+            <label for="f-origin" data-i18n="form.origin">Pickup City / Country</label>
+            <input type="text" id="f-origin" name="origin" data-i18n-ph="form.origin.ph" placeholder="e.g. Ningbo, China" />
+          </div>
+          <div class="fld">
+            <label for="f-dest" data-i18n="form.dest">US Delivery ZIP or Port</label>
+            <input type="text" id="f-dest" name="destination" data-i18n-ph="form.dest.ph" placeholder="e.g. 90210 or Los Angeles" />
+          </div>
+        </div>
+        <div class="two">
+          <div class="fld">
+            <label for="f-cargo" data-i18n="form.cargo">Cartons / CBM / Weight</label>
+            <input type="text" id="f-cargo" name="cargo" data-i18n-ph="form.cargo.ph" placeholder="e.g. 120 ctns, 15 CBM, 2,800 kg" />
+          </div>
+          <div class="fld">
+            <label for="f-ready" data-i18n="form.ready">Cargo Ready Date</label>
+            <input type="date" id="f-ready" name="ready" />
           </div>
         </div>
         <div class="fld">
-          <label data-i18n="form.service">Service Needed</label>
-          <select name="service">
+          <label for="f-service" data-i18n="form.service">Service Needed</label>
+          <select id="f-service" name="service">
             <option data-i18n="form.opt.ocean">Ocean Freight (FCL / LCL)</option>
             <option data-i18n="form.opt.air">Air Freight</option>
             <option data-i18n="form.opt.road">DDP Door-to-Door</option>
@@ -599,8 +625,8 @@
           </select>
         </div>
         <div class="fld">
-          <label data-i18n="form.msg">Shipment Details</label>
-          <textarea name="message" placeholder="Pickup city / country, US delivery address or port, cargo, cartons / CBM / weight, ready date…"></textarea>
+          <label for="f-msg" data-i18n="form.msg">Other Details</label>
+          <textarea id="f-msg" name="message" data-i18n-ph="form.msg.ph" placeholder="Product type, Incoterm (FOB / EXW…), Amazon FBA warehouse code, special requirements…"></textarea>
         </div>
         <button type="submit" class="btn btn-primary" data-i18n="form.submit">Send Request</button>
         <div class="form-note" data-i18n="form.note">We reply within 1 business day. Your information stays confidential.</div>
@@ -641,14 +667,14 @@
         <h4 data-i18n="foot.touch">Get in Touch</h4>
         <ul class="foot-contact">
           <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="contact.addrv">Room 6-1-2, City Investment Building, No.68 Heji Street, Yinzhou District, Ningbo, China · PC 315041</span></li>
-          <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.5-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg><span>+86-574-87343930 · +86-134-2928-2960</span></li>
-          <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><span>forrest.zhang@enochlogistics.com</span></li>
+          <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.5-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg><span><a href="tel:+8657487343930">+86-574-87343930</a> · <a href="tel:+8613429282960">+86-134-2928-2960</a></span></li>
+          <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:forrest.zhang@enochlogistics.com" style="overflow-wrap:anywhere">forrest.zhang@enochlogistics.com</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <div data-i18n="foot.copy">© 2026 Ningbo Enoch Global Forwarding Co., Ltd. All rights reserved.</div>
-      <div><span data-i18n="foot.privacy">Privacy Policy</span> · <span data-i18n="foot.terms">Terms of Service</span></div>
+      <div><a href="privacy.html" data-i18n="foot.privacy">Privacy Policy</a></div>
     </div>
   </div>
 </footer>
@@ -661,7 +687,7 @@
 const I18N = {
   en: {},  /* English = the text already in HTML, so en is left empty and we snapshot it on load */
   zh: {
-    "top.location":"📍 中国宁波 · 中国及东南亚至美国物流",
+    "top.location":"中国宁波 · 中国及东南亚至美国物流",
     "top.quote":"获取报价", "top.contact":"联系我们",
     "brand.name":"宁波坤马国际", "brand.sub":"货运代理有限公司",
     "nav.about":"关于我们", "nav.services":"服务", "nav.process":"服务流程", "nav.why":"为何选择坤马", "nav.contact":"联系", "nav.quote":"获取报价",
@@ -705,12 +731,14 @@ const I18N = {
     "contact.eyebrow":"联系我们", "contact.title":"获取报价", "contact.desc":"告诉我们您发往美国的货物情况，我们的团队将在一个工作日内回复您。",
     "contact.reach":"联系方式", "contact.addr":"地址", "contact.addrv":"中国宁波市鄞州区和济街68号城投大厦6-1-2室 · 邮编 315041",
     "contact.phone":"电话 / WhatsApp", "contact.email":"邮箱", "contact.wechat":"微信", "contact.wechatv":"扫码添加我们为好友",
-    "form.name":"姓名", "form.company":"公司", "form.email":"邮箱", "form.phone":"电话", "form.service":"所需服务",
+    "form.name":"姓名 *", "form.company":"公司", "form.email":"邮箱 *", "form.phone":"电话 / WhatsApp", "form.service":"所需服务",
+    "form.origin":"提货城市 / 国家", "form.origin.ph":"例如：中国宁波", "form.dest":"美国收货邮编或港口", "form.dest.ph":"例如：90210 或 洛杉矶",
+    "form.cargo":"件数 / 体积 / 重量", "form.cargo.ph":"例如：120 箱，15 方，2800 公斤", "form.ready":"货好日期",
     "form.opt.ocean":"海运（整柜/拼箱）", "form.opt.air":"空运", "form.opt.road":"双清包税门到门", "form.opt.customs":"美国清关", "form.opt.warehouse":"亚马逊 FBA 派送", "form.opt.truck":"美国卡车与仓储", "form.opt.other":"其他",
-    "form.msg":"货物详情", "form.submit":"发送需求", "form.note":"我们将在一个工作日内回复，您的信息将严格保密。",
+    "form.msg":"其他信息", "form.msg.ph":"品名、贸易条款（FOB / EXW 等）、亚马逊仓库代码、特殊要求……", "form.submit":"发送需求", "form.note":"我们将在一个工作日内回复，您的信息将严格保密。",
     "foot.about":"总部位于宁波、FMC 备案的无船承运人，专注中国及东南亚至美国的海运、空运和门到门物流。",
     "foot.services":"服务", "foot.company":"公司", "foot.aboutus":"关于我们", "foot.cargo":"常运货物", "foot.tech":"服务流程", "foot.touch":"联系我们",
-    "foot.copy":"© 2026 宁波坤马国际货运代理有限公司 版权所有", "foot.privacy":"隐私政策", "foot.terms":"服务条款"
+    "foot.copy":"© 2026 宁波坤马国际货运代理有限公司 版权所有", "foot.privacy":"隐私政策"
   }
 };
 
@@ -721,6 +749,9 @@ function snapshotEnglish(){
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{
     I18N.en[el.getAttribute('data-i18n-html')] = el.innerHTML;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    I18N.en[el.getAttribute('data-i18n-ph')] = el.placeholder;
   });
 }
 
@@ -734,10 +765,26 @@ function applyLang(lang){
     const k = el.getAttribute('data-i18n-html');
     if(dict[k] !== undefined) el.innerHTML = dict[k];
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-ph');
+    if(dict[k] !== undefined) el.placeholder = dict[k];
+  });
   document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
   document.querySelectorAll('.lang-switch button').forEach(b=>{
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
+}
+
+/* ================= Visitor analytics (Cloudflare Web Analytics, cookieless) =================
+   Paste the site token from dash.cloudflare.com → Analytics & Logs → Web Analytics → Add a site.
+   Left empty, nothing is loaded. */
+const CF_ANALYTICS_TOKEN = '';
+if (CF_ANALYTICS_TOKEN) {
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({token: CF_ANALYTICS_TOKEN}));
+  document.head.appendChild(s);
 }
 
 /* ================= Init ================= */
@@ -752,9 +799,11 @@ document.addEventListener('DOMContentLoaded', function(){
   /* Mobile menu */
   const panel = document.getElementById('mobilePanel');
   const overlay = document.getElementById('overlay');
-  const openMenu = ()=>{ panel.classList.add('open'); overlay.classList.add('open'); };
-  const closeMenu = ()=>{ panel.classList.remove('open'); overlay.classList.remove('open'); };
-  document.getElementById('burger').addEventListener('click', openMenu);
+  const burger = document.getElementById('burger');
+  const openMenu = ()=>{ panel.classList.add('open'); overlay.classList.add('open'); burger.setAttribute('aria-expanded','true'); document.getElementById('closePanel').focus(); };
+  const closeMenu = ()=>{ panel.classList.remove('open'); overlay.classList.remove('open'); burger.setAttribute('aria-expanded','false'); };
+  burger.addEventListener('click', openMenu);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && panel.classList.contains('open')){ closeMenu(); burger.focus(); } });
   document.getElementById('closePanel').addEventListener('click', closeMenu);
   overlay.addEventListener('click', closeMenu);
   panel.querySelectorAll('a').forEach(a=> a.addEventListener('click', closeMenu));
@@ -778,10 +827,11 @@ document.addEventListener('DOMContentLoaded', function(){
     const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
     const g = n => (form.elements[n] ? form.elements[n].value.trim() : '');
     const name=g('name'), company=g('company'), email=g('email'), phone=g('phone'), service=g('service'), message=g('message');
+    const origin=g('origin'), destination=g('destination'), cargo=g('cargo'), ready=g('ready');
 
     const L = (lang==='zh')
-      ? {sub:'询价请求', name:'姓名', company:'公司', email:'邮箱', phone:'电话', service:'所需服务', msg:'货物详情', from:'来自网站询价表单'}
-      : {sub:'Quote Request', name:'Name', company:'Company', email:'Email', phone:'Phone', service:'Service', msg:'Shipment Details', from:'Sent from website quote form'};
+      ? {sub:'询价请求', name:'姓名', company:'公司', email:'邮箱', phone:'电话/WhatsApp', service:'所需服务', origin:'提货地', dest:'美国收货地', cargo:'件数/体积/重量', ready:'货好日期', msg:'其他信息', from:'来自网站询价表单'}
+      : {sub:'Quote Request', name:'Name', company:'Company', email:'Email', phone:'Phone/WhatsApp', service:'Service', origin:'Pickup', dest:'US Delivery', cargo:'Cartons/CBM/Weight', ready:'Ready Date', msg:'Other Details', from:'Sent from website quote form'};
 
     const subject = `[${L.sub}] ${name || ''}${company ? ' / '+company : ''}`.trim();
     const body = [
@@ -790,6 +840,10 @@ document.addEventListener('DOMContentLoaded', function(){
       `${L.email}: ${email}`,
       `${L.phone}: ${phone}`,
       `${L.service}: ${service}`,
+      `${L.origin}: ${origin}`,
+      `${L.dest}: ${destination}`,
+      `${L.cargo}: ${cargo}`,
+      `${L.ready}: ${ready}`,
       '',
       `${L.msg}:`,
       message,
@@ -821,7 +875,9 @@ document.addEventListener('DOMContentLoaded', function(){
           subject: subject,
           from_name: 'Enoch Website',
           replyto: email,
-          name, company, email, phone, service, message
+          name, company, email, phone, service,
+          pickup: origin, us_delivery: destination, cargo, ready_date: ready,
+          message
         })
       });
       const data = await res.json().catch(() => ({}));
